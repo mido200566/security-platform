@@ -1,0 +1,10 @@
+**
+!requirements.txt
+!requirements-paid.txt
+!api
+!core
+!modules
+!dashboard
+!data
+**/__pycache__
+data/attack_groups.cache.json

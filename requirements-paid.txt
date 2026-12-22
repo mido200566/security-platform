@@ -1,0 +1,3 @@
+# Only for LLM_PROVIDER=anthropic or openai. run.py installs this when you pick one.
+anthropic==2.24.0
+openai==3.74.1

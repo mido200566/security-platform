@@ -1,0 +1,13 @@
+# secrets and local notes - never commit
+.env
+.env.*
+!.env.example
+CONTINUE.md
+EXPLAIN.md
+
+# generated
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+data/attack_groups.cache.json
