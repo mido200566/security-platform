@@ -11,3 +11,4 @@ __pycache__/
 .venv/
 .pytest_cache/
 data/attack_groups.cache.json
+benchmarks/results/.cache_*.csv
