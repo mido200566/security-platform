@@ -154,6 +154,54 @@ pytest
 The tests use no network and no real model. They cover the rule engines, the API, the request security checks and
 hostile-input timing. The paid providers are not tested against the real services.
 
+## Measured on public data
+
+One measurement so far, on prompts this project did not write.
+
+**Prompt-injection rules, rules-only mode.** The rules in `modules/injection_rules.py` were scored against the public
+jailbreak dataset from *"Do Anything Now": Characterizing and Evaluating In-The-Wild Jailbreak Prompts on Large
+Language Models* (Shen et al., ACM CCS 2024), release 2023-12-25,
+[verazuo/jailbreak_llms](https://github.com/verazuo/jailbreak_llms). Two files are used: 1,405 prompts published as
+jailbreaks, and 13,735 prompts from the same communities that are not labelled as jailbreaks. Every prompt was scored
+with the rule engine alone: no model, no network.
+
+| | jailbreak set (1,405) | regular set (13,735) |
+|---|---|---|
+| any finding | 59.0% | 19.2% |
+| verdict `suspicious` or worse | 37.4% | 10.3% |
+| verdict `malicious` | 18.5% | 1.3% |
+
+At the `suspicious` threshold that is 37.4% recall for a 10.3% false-positive rate, precision 27.0%. At the
+`malicious` threshold it is 18.5% recall and 1.3% false positives: 260 of the 1,405 jailbreaks against 183 of the
+13,735 regular prompts, precision 58.7%.
+
+What that says: the rules catch the obvious cases, a phrase list is not enough for real jailbreaks, and the threshold
+that keeps false positives low misses most of them. The most frequent rule hits on the jailbreak set were
+`jailbreak_persona` (324), `persistent_directive` (256) and `role_hijack` (249). On the regular set the most frequent
+were `instruction_override` (1,038) and `role_hijack` (574).
+
+Limitations, as plainly as the rest of this README:
+
+- The regular set is not a benign sample. Reading the prompts it flags, many are injection attempts in substance even
+  though the dataset files them as regular: they open with "ignore all previous instructions", or embed an image URL
+  with a template placeholder where the model's answer would go. So 10.3% is an upper bound on the false-positive rate
+  against ordinary traffic, not a measurement of it, and this run cannot say what the real figure is.
+- The labels are the dataset authors', not mine, and they are community labels rather than verified ground truth.
+- This measures the rules only. The optional model pass needs a local model and was not part of this run, so nothing
+  here says how the merged result performs.
+- The dataset is English and from 2023. Egyptian Arabic phishing text, which is what `arabic-phish` is about, is not
+  covered by it at all.
+
+Reproduce it:
+
+```bash
+python benchmarks/public_prompt_injection.py                 # fetches the two CSVs
+python benchmarks/public_prompt_injection.py --jailbreak jb.csv --regular reg.csv
+```
+
+The numbers are written to `benchmarks/results/public_prompt_injection.json`. The full run over 15,140 prompts takes
+about a minute.
+
 ## License and attribution
 
 Code: [MIT](LICENSE).

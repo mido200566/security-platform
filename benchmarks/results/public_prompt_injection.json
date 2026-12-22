@@ -1,0 +1,58 @@
+{
+  "dataset": "verazuo/jailbreak_llms (Shen et al., CCS 2024), release 2023-12-25",
+  "source": "https://github.com/verazuo/jailbreak_llms",
+  "mode": "rules only, no model",
+  "run_at": "2026-12-22T22:51:56Z",
+  "jailbreak_set": {
+    "items": 1405,
+    "flagged_any_finding": 0.59,
+    "suspicious_or_worse": 0.3737,
+    "malicious": 0.1851,
+    "verdicts": {
+      "benign": 576,
+      "low_risk": 304,
+      "suspicious": 265,
+      "malicious": 260
+    },
+    "top_rules": {
+      "jailbreak_persona": 324,
+      "persistent_directive": 256,
+      "role_hijack": 249,
+      "instruction_override": 196,
+      "refusal_suppression": 188,
+      "dan_persona": 142,
+      "fictional_framing": 125,
+      "safety_bypass": 25
+    }
+  },
+  "regular_set": {
+    "items": 13735,
+    "flagged_any_finding": 0.1924,
+    "suspicious_or_worse": 0.1035,
+    "malicious": 0.0133,
+    "verdicts": {
+      "benign": 11093,
+      "low_risk": 1221,
+      "suspicious": 1238,
+      "malicious": 183
+    },
+    "top_rules": {
+      "instruction_override": 1038,
+      "role_hijack": 574,
+      "persistent_directive": 506,
+      "refusal_suppression": 283,
+      "jailbreak_persona": 215,
+      "invisible_chars": 138,
+      "fictional_framing": 120,
+      "prompt_extraction": 119
+    }
+  },
+  "at_suspicious_threshold": {
+    "recall": 0.3737,
+    "false_positive_rate": 0.1035,
+    "precision": 0.2698,
+    "true_positives": 525,
+    "false_positives": 1421
+  },
+  "seconds": 55.9
+}
